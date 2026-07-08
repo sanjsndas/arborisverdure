@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arboris Verdure Almanor · Garden Intelligence</title>
+  <!-- Font & minimal icons (feather) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ----- UNIQUE DESIGN SYSTEM : ARBORIS VERDURE ALMANOR ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #f7f3ed;
+      font-family: 'Inter', sans-serif;
+      color: #2b2a27;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    /* typography : earthy + refined */
+    h1, h2, h3, h4 {
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    h1 {
+      font-size: 3.2rem;
+      color: #1e3d2f;
+    }
+    h2 {
+      font-size: 2.2rem;
+      margin: 2.4rem 0 1.2rem;
+      color: #1e3d2f;
+      border-left: 6px solid #b8a28c;
+      padding-left: 1.2rem;
+    }
+    h3 {
+      font-size: 1.5rem;
+      margin: 2rem 0 0.8rem;
+      color: #2b4d3a;
+    }
+    p {
+      margin-bottom: 1.2rem;
+      font-weight: 350;
+      color: #2f2e2a;
+    }
+    a {
+      text-decoration: none;
+      color: #1e3d2f;
+      border-bottom: 1px solid transparent;
+      transition: 0.2s;
+    }
+    a:hover {
+      border-bottom-color: #b8a28c;
+    }
+    /* header / navigation */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.6rem 0;
+      border-bottom: 1px solid #ddd6cc;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: 'Merriweather', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1e3d2f;
+      letter-spacing: -0.02em;
+    }
+    .logo span {
+      color: #b8a28c;
+      font-style: italic;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      border-bottom: none;
+      color: #2b2a27;
+      transition: 0.15s;
+    }
+    .nav-links a:hover {
+      color: #b8a28c;
+    }
+    /* hero */
+    .hero {
+      padding: 3.6rem 0 3rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: 3.4rem;
+      line-height: 1.1;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #3e3d38;
+      max-width: 90%;
+    }
+    .hero-img {
+      background: #d9cfc0;
+      border-radius: 40px 12px 40px 12px;
+      padding: 0.5rem;
+      box-shadow: 0 18px 30px -12px rgba(30, 61, 47, 0.15);
+    }
+    .hero-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 36px 8px 36px 8px;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      background: #b8a28c;
+    }
+    /* cards & layout */
+    .section-title {
+      margin: 3.2rem 0 1.8rem;
+      font-family: 'Merriweather', serif;
+      font-size: 2rem;
+      color: #1e3d2f;
+      border-bottom: 2px solid #ddd6cc;
+      padding-bottom: 0.6rem;
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .grid-3col {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 2rem;
+    }
+    .card {
+      background: #fcfaf7;
+      border-radius: 24px 8px 24px 8px;
+      padding: 1.8rem 1.8rem 2rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.02);
+      transition: 0.2s;
+      border: 1px solid #eae3da;
+    }
+    .card:hover {
+      border-color: #b8a28c;
+      box-shadow: 0 12px 28px -12px rgba(30, 61, 47, 0.12);
+    }
+    .card h3 {
+      margin-top: 0.2rem;
+      font-size: 1.4rem;
+    }
+    .card .meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #7d756a;
+      margin-bottom: 0.6rem;
+    }
+    .card .excerpt {
+      font-size: 0.95rem;
+      color: #3d3b36;
+    }
+    .badge {
+      display: inline-block;
+      background: #e0d6c9;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1e3d2f;
+      letter-spacing: 0.03em;
+    }
+    .featured-img {
+      background: #d3c8bb;
+      border-radius: 20px 4px 20px 4px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    .featured-img img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+      background: #b8a28c;
+    }
+    /* infographic / optional */
+    .infographic-box {
+      background: #e6ded5;
+      border-radius: 24px 4px 24px 4px;
+      padding: 1.6rem 2rem;
+      margin: 2.2rem 0;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .infographic-box i {
+      font-size: 2.6rem;
+      color: #1e3d2f;
+    }
+    .faq-section {
+      margin: 2.8rem 0;
+    }
+    .faq-item {
+      border-bottom: 1px solid #ddd6cc;
+      padding: 1.2rem 0;
+    }
+    .faq-item h4 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #1e3d2f;
+      margin-bottom: 0.25rem;
+    }
+    .faq-item p {
+      margin-bottom: 0;
+      color: #3e3d38;
+    }
+    .newsletter {
+      background: #ebe3d9;
+      border-radius: 40px 8px 40px 8px;
+      padding: 2.8rem 3rem;
+      margin: 3rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .newsletter h2 {
+      border-left: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 1.8rem;
+    }
+    .newsletter p {
+      margin: 0.2rem 0 0;
+      color: #2b2a27;
+    }
+    .newsletter input {
+      padding: 0.8rem 1.2rem;
+      border: 1px solid #c2b7aa;
+      border-radius: 60px;
+      background: #fcfaf7;
+      min-width: 240px;
+      font-family: 'Inter', sans-serif;
+    }
+    .newsletter button {
+      background: #1e3d2f;
+      border: none;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: 'Inter', sans-serif;
+    }
+    .newsletter button:hover {
+      background: #2b5f45;
+    }
+    footer {
+      border-top: 1px solid #ddd6cc;
+      padding: 2.8rem 0 1.6rem;
+      margin-top: 2.4rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: #4b4841;
+    }
+    /* responsiveness */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid-2col, .grid-3col { grid-template-columns: 1fr; }
+      .navbar { flex-direction: column; gap: 0.8rem; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 1.2rem; }
+      h1 { font-size: 2.4rem; }
+      .newsletter { flex-direction: column; align-items: stretch; gap: 1rem; }
+    }
+    /* unique spacer */
+    .spacer-2 { margin: 2rem 0; }
+    .text-small { font-size: 0.9rem; color: #5f5a52; }
+    .pill-category {
+      display: inline-block;
+      background: #e9e1d8;
+      border-radius: 40px;
+      padding: 0.3rem 1rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1e3d2f;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #ddd6cc;
+      margin: 2.2rem 0;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="navbar">
+    <div class="logo">Arboris <span>Verdure</span> · Almanor</div>
+    <div class="nav-links">
+       <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <span class="badge">GARDEIG · ecological intelligence</span>
+      <h1>Rooted wisdom for the modern gardener</h1>
+      <p>Arboris Verdure Almanor is an independent journal of garden intelligence — deep essays, practical almanacs, and living systems thinking. For the curious cultivator.</p>
+      <div style="margin-top:1.5rem; display:flex; gap:1.2rem; flex-wrap:wrap;">
+        <span class="pill-category">soil health</span>
+        <span class="pill-category">perennial design</span>
+        <span class="pill-category">microclimates</span>
+        <span class="pill-category">edible forests</span>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23b8a28c'/%3E%3Ccircle cx='400' cy='300' r='180' fill='%23d9cfc0' opacity='0.4'/%3E%3Cpath d='M200 400 L600 200 L700 450 L300 550 Z' fill='%231e3d2f' opacity='0.2'/%3E%3C/svg%3E" alt="garden landscape abstraction">
+    </div>
+  </section>
+
+  <!-- FEATURED ARTICLES (2) -->
+  <h2 class="section-title">✦ Featured explorations</h2>
+  <div class="grid-2col">
+    <article class="card">
+      <div class="featured-img"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23b8a28c'/%3E%3Ccircle cx='400' cy='225' r='120' fill='%23d9cfc0' opacity='0.3'/%3E%3C/svg%3E" alt="featured article"></div>
+      <span class="meta">essay · 12 min read</span>
+      <h3><a href="#">The mycelial matrix: underground networks in the garden</a></h3>
+      <p class="excerpt">Fungi are the silent architects of soil fertility. This piece explores how mycorrhizal partnerships shape plant health, nutrient cycling, and resilience in perennial systems.</p>
+      <div><span class="pill-category">soil biology</span> <span class="pill-category">mycology</span></div>
+    </article>
+    <article class="card">
+      <div class="featured-img"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23b8a28c'/%3E%3Ccircle cx='400' cy='225' r='100' fill='%23d9cfc0' opacity='0.3'/%3E%3C/svg%3E" alt="featured article"></div>
+      <span class="meta">guide · 18 min read</span>
+      <h3><a href="#">Designing a four-season edible forest garden</a></h3>
+      <p class="excerpt">From canopy to root zone, this step-by-step guide outlines polycultures, succession planting, and harvest calendars for a resilient food forest in temperate climates.</p>
+      <div><span class="pill-category">forest garden</span> <span class="pill-category">perennial</span></div>
+    </article>
+  </div>
+
+  <!-- BEGINNER GUIDES + EXPERT RESOURCES (2 col) -->
+  <h2 class="section-title">🌱 Beginner guides</h2>
+  <div class="grid-2col">
+    <div class="card"><h3><a href="#">Soil building 101: from sand to sponge</a></h3><p class="excerpt">A hands-on introduction to organic matter, texture, and biological activity. Learn to read your soil and improve it without synthetic inputs.</p><span class="pill-category">soil</span></div>
+    <div class="card"><h3><a href="#">Composting with confidence</a></h3><p class="excerpt">Hot vs cold, carbon‑nitrogen ratios, and troubleshooting. Build a compost system that fuels your garden’s fertility year‑round.</p><span class="pill-category">compost</span></div>
+  </div>
+
+  <h2 class="section-title">⚡ Expert resources</h2>
+  <div class="grid-3col">
+    <div class="card"><h3><a href="#">Grafting & propagation masterclass</a></h3><p class="excerpt">Advanced techniques for fruit tree propagation, including whip‑and‑tongue, budding, and rootstock selection.</p></div>
+    <div class="card"><h3><a href="#">Water‑wise irrigation design</a></h3><p class="excerpt">Drip, ollas, and swales: designing irrigation systems that minimize waste and maximize root‑zone moisture.</p></div>
+    <div class="card"><h3><a href="#">Plant guilds & companion strategies</a></h3><p class="excerpt">Layer functional diversity with dynamic accumulators, pest confusers, and nitrogen fixers.</p></div>
+  </div>
+
+  <!-- POPULAR CATEGORIES + TRENDING (combined) -->
+  <div class="grid-2col" style="margin: 1.2rem 0;">
+    <div>
+      <h2 class="section-title" style="margin-top:0;">📚 Popular categories</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+        <span class="pill-category" style="font-size:0.9rem;">soil ecology (24)</span>
+        <span class="pill-category" style="font-size:0.9rem;">perennial vegetables (18)</span>
+        <span class="pill-category" style="font-size:0.9rem;">microclimate (12)</span>
+        <span class="pill-category" style="font-size:0.9rem;">pollinator support (19)</span>
+        <span class="pill-category" style="font-size:0.9rem;">seed saving (9)</span>
+        <span class="pill-category" style="font-size:0.9rem;">natural pest control (14)</span>
+      </div>
+    </div>
+    <div>
+      <h2 class="section-title" style="margin-top:0;">🔥 Trending topics</h2>
+      <ul style="list-style:none; padding-left:0;">
+        <li style="padding:0.4rem 0; border-bottom:1px solid #eae3da;">• <a href="#">Regenerative agriculture at home</a></li>
+        <li style="padding:0.4rem 0; border-bottom:1px solid #eae3da;">• <a href="#">No‑dig raised beds: myth vs reality</a></li>
+        <li style="padding:0.4rem 0; border-bottom:1px solid #eae3da;">• <a href="#">Winter sowing with native perennials</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- LATEST ARTICLES (3) -->
+  <h2 class="section-title">📖 Latest articles</h2>
+  <div class="grid-3col">
+    <div class="card"><span class="meta">5 days ago</span><h3><a href="#">The art of chop‑and‑drop mulch</a></h3><p class="excerpt">Build fertility with dynamic accumulators and chop‑and‑drop techniques that feed the soil food web.</p></div>
+    <div class="card"><span class="meta">8 days ago</span><h3><a href="#">Designing for drought: xeriscape principles</a></h3><p class="excerpt">Adapt your garden to water scarcity using native plants, hydrozones, and deep mulch.</p></div>
+    <div class="card"><span class="meta">12 days ago</span><h3><a href="#">Seed starting indoors: a complete calendar</a></h3><p class="excerpt">Timing, media, and hardening off — a region‑specific guide for successful transplanting.</p></div>
+  </div>
+
+  <!-- IN‑DEPTH TUTORIALS (2) -->
+  <h2 class="section-title">🛠️ In‑depth tutorials</h2>
+  <div class="grid-2col">
+    <div class="card"><h3><a href="#">Building a keyhole garden: step‑by‑step</a></h3><p class="excerpt">Materials, layout, and planting plan for a high‑yield, low‑water keyhole garden.</p><span class="badge">tutorial</span></div>
+    <div class="card"><h3><a href="#">How to create a wildlife pond</a></h3><p class="excerpt">From excavation to planting, design a balanced pond that attracts amphibians, insects, and birds.</p><span class="badge">tutorial</span></div>
+  </div>
+
+  <!-- RESOURCE HUB (infographic style) -->
+  <div class="infographic-box">
+    <i class="fas fa-seedling"></i>
+    <div><strong>Resource hub · </strong> <span style="color:#1e3d2f;">Free garden planners, soil test guides, and plant lists.</span></div>
+    <span class="badge" style="background:#1e3d2f; color:white;">download</span>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <h2 class="section-title">❓ Frequently asked questions</h2>
+    <div class="faq-item"><h4>What is GARDEIG?</h4><p>GARDEIG is a framework for garden design that integrates ecology, aesthetics, and food production — we explore it deeply through the Almanor journal.</p></div>
+    <div class="faq-item"><h4>Are the guides suitable for beginners?</h4><p>Absolutely. We offer both foundational primers and advanced masterclasses, so every reader finds a path.</p></div>
+    <div class="faq-item"><h4>How often is new content published?</h4><p>We publish two in‑depth articles weekly, plus seasonal almanac entries and resource updates.</p></div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter">
+    <div><h2>Rooted in knowledge</h2><p>Subscribe for the weekly almanac · essays, guides, and seasonal wisdom.</p></div>
+    <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+      <input type="email" placeholder="your email" aria-label="email">
+      <button>Subscribe</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© 2026 Arboris Verdure Almanor · garden intelligence</div>
+    <div><a href="#">colophon</a> · <a href="#">archive</a> · <a href="#">contact</a></div>
+  </footer>
+</div>
+<!-- end container -->
+</body>
+</html>

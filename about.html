@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Arboris Verdure Almanor</title>
+  <!-- Font & icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ----- UNIQUE DESIGN SYSTEM : ARBORIS VERDURE ALMANOR ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #f7f3ed;
+      font-family: 'Inter', sans-serif;
+      color: #2b2a27;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    h1 {
+      font-size: 3.2rem;
+      color: #1e3d2f;
+    }
+    h2 {
+      font-size: 2.2rem;
+      margin: 2.4rem 0 1.2rem;
+      color: #1e3d2f;
+      border-left: 6px solid #b8a28c;
+      padding-left: 1.2rem;
+    }
+    h3 {
+      font-size: 1.5rem;
+      margin: 2rem 0 0.8rem;
+      color: #2b4d3a;
+    }
+    p {
+      margin-bottom: 1.2rem;
+      font-weight: 350;
+      color: #2f2e2a;
+    }
+    a {
+      text-decoration: none;
+      color: #1e3d2f;
+      border-bottom: 1px solid transparent;
+      transition: 0.2s;
+    }
+    a:hover {
+      border-bottom-color: #b8a28c;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.6rem 0;
+      border-bottom: 1px solid #ddd6cc;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: 'Merriweather', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1e3d2f;
+      letter-spacing: -0.02em;
+    }
+    .logo span {
+      color: #b8a28c;
+      font-style: italic;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      border-bottom: none;
+      color: #2b2a27;
+      transition: 0.15s;
+    }
+    .nav-links a:hover {
+      color: #b8a28c;
+    }
+    /* about hero */
+    .about-hero {
+      padding: 2.8rem 0 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-hero h1 {
+      font-size: 3rem;
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+    }
+    .about-hero p {
+      font-size: 1.2rem;
+      color: #3e3d38;
+      max-width: 90%;
+    }
+    .about-img {
+      background: #d9cfc0;
+      border-radius: 40px 12px 40px 12px;
+      padding: 0.5rem;
+      box-shadow: 0 18px 30px -12px rgba(30, 61, 47, 0.15);
+    }
+    .about-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 36px 8px 36px 8px;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      background: #b8a28c;
+    }
+    .badge {
+      display: inline-block;
+      background: #e0d6c9;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1e3d2f;
+      letter-spacing: 0.03em;
+    }
+    .card {
+      background: #fcfaf7;
+      border-radius: 24px 8px 24px 8px;
+      padding: 1.8rem 1.8rem 2rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.02);
+      transition: 0.2s;
+      border: 1px solid #eae3da;
+    }
+    .card:hover {
+      border-color: #b8a28c;
+      box-shadow: 0 12px 28px -12px rgba(30, 61, 47, 0.12);
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .grid-3col {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 2rem;
+    }
+    .pill-category {
+      display: inline-block;
+      background: #e9e1d8;
+      border-radius: 40px;
+      padding: 0.3rem 1rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1e3d2f;
+    }
+    .section-title {
+      margin: 3.2rem 0 1.8rem;
+      font-family: 'Merriweather', serif;
+      font-size: 2rem;
+      color: #1e3d2f;
+      border-bottom: 2px solid #ddd6cc;
+      padding-bottom: 0.6rem;
+    }
+    .infographic-box {
+      background: #e6ded5;
+      border-radius: 24px 4px 24px 4px;
+      padding: 1.6rem 2rem;
+      margin: 2.2rem 0;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .infographic-box i {
+      font-size: 2.6rem;
+      color: #1e3d2f;
+    }
+    footer {
+      border-top: 1px solid #ddd6cc;
+      padding: 2.8rem 0 1.6rem;
+      margin-top: 2.4rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: #4b4841;
+    }
+    .newsletter {
+      background: #ebe3d9;
+      border-radius: 40px 8px 40px 8px;
+      padding: 2.8rem 3rem;
+      margin: 3rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .newsletter h2 {
+      border-left: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 1.8rem;
+    }
+    .newsletter p {
+      margin: 0.2rem 0 0;
+      color: #2b2a27;
+    }
+    .newsletter input {
+      padding: 0.8rem 1.2rem;
+      border: 1px solid #c2b7aa;
+      border-radius: 60px;
+      background: #fcfaf7;
+      min-width: 240px;
+      font-family: 'Inter', sans-serif;
+    }
+    .newsletter button {
+      background: #1e3d2f;
+      border: none;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: 'Inter', sans-serif;
+    }
+    .newsletter button:hover {
+      background: #2b5f45;
+    }
+    @media (max-width: 900px) {
+      .about-hero { grid-template-columns: 1fr; }
+      .grid-2col, .grid-3col { grid-template-columns: 1fr; }
+      .navbar { flex-direction: column; gap: 0.8rem; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 1.2rem; }
+      h1 { font-size: 2.4rem; }
+      .newsletter { flex-direction: column; align-items: stretch; gap: 1rem; }
+    }
+    .spacer-2 { margin: 2rem 0; }
+    .text-small { font-size: 0.9rem; color: #5f5a52; }
+    hr {
+      border: 0;
+      border-top: 1px solid #ddd6cc;
+      margin: 2.2rem 0;
+    }
+    .meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #7d756a;
+      margin-bottom: 0.6rem;
+    }
+    .excerpt {
+      font-size: 0.95rem;
+      color: #3d3b36;
+    }
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    ul li {
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #eae3da;
+    }
+    .about-mission {
+      background: #fcfaf7;
+      border-radius: 24px 8px 24px 8px;
+      padding: 2rem 2.2rem;
+      border: 1px solid #eae3da;
+      margin: 1.5rem 0;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER (same as homepage) -->
+  <header class="navbar">
+    <div class="logo">Arboris <span>Verdure</span> · Almanor</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" style="color:#b8a28c; border-bottom:2px solid #b8a28c;">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+    </div>
+  </header>
+
+  <!-- ABOUT HERO -->
+  <section class="about-hero">
+    <div>
+      <span class="badge">since 2020 · garden intelligence</span>
+      <h1>About Arboris Verdure Almanor</h1>
+      <p>We are a small, independent journal rooted in ecological gardening, perennial systems, and the art of observation. Our mission is to cultivate deep knowledge — for beginners, stewards, and seasoned growers alike.</p>
+      <div style="margin-top:1.2rem; display:flex; gap:0.8rem; flex-wrap:wrap;">
+        <span class="pill-category">ethics</span>
+        <span class="pill-category">regenerative</span>
+        <span class="pill-category">slow gardening</span>
+      </div>
+    </div>
+    <div class="about-img">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23b8a28c'/%3E%3Ccircle cx='400' cy='300' r='180' fill='%23d9cfc0' opacity='0.4'/%3E%3Cpath d='M150 450 L650 200 L750 500 L250 550 Z' fill='%231e3d2f' opacity='0.2'/%3E%3C/svg%3E" alt="about garden landscape">
+    </div>
+  </section>
+
+  <!-- MISSION & VALUES -->
+  <div class="about-mission">
+    <h2 style="border-left:6px solid #b8a28c; padding-left:1.2rem; margin-top:0;">Our roots</h2>
+    <div class="grid-2col" style="margin-top:1.2rem;">
+      <div>
+        <p><strong>Arboris Verdure Almanor</strong> began as a shared notebook between two ecologists and a herbalist. Today, it has grown into a quiet corner of the internet where garden intelligence is explored with depth, curiosity, and a deep respect for living systems.</p>
+        <p>We believe that good gardening is not about control, but about partnership — with soil, water, plants, and the unseen web of life beneath our feet.</p>
+      </div>
+      <div>
+        <p><span class="badge" style="background:#1e3d2f; color:white;">core values</span></p>
+        <ul>
+          <li>• <strong>Ecological integrity</strong> — work with nature, not against it</li>
+          <li>• <strong>Accessible wisdom</strong> — from beginner to expert</li>
+          <li>• <strong>Place-based insight</strong> — climate, microclimate, bioregion</li>
+          <li>• <strong>Perennial thinking</strong> — design for longevity</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM / CONTRIBUTORS -->
+  <h2 class="section-title">🌿 The almanor team</h2>
+  <div class="grid-3col">
+    <div class="card">
+      <h3>Elara Moss</h3>
+      <p class="meta">editor · soil ecologist</p>
+      <p class="excerpt">Elara brings 15 years of experience in regenerative agriculture and mycorrhizal research. She writes about the underground world.</p>
+    </div>
+    <div class="card">
+      <h3>Silas Greer</h3>
+      <p class="meta">contributor · permaculture designer</p>
+      <p class="excerpt">Silas designs edible forest gardens and water-harvesting landscapes. His work bridges traditional wisdom with modern resilience.</p>
+    </div>
+    <div class="card">
+      <h3>Iris Kemble</h3>
+      <p class="meta">contributor · botanical artist</p>
+      <p class="excerpt">Iris creates the visual language of the Almanor — from plant illustrations to seasonal diagrams that inspire observation.</p>
+    </div>
+  </div>
+
+  <!-- WHAT WE OFFER (similar to resource hub) -->
+  <div class="infographic-box">
+    <i class="fas fa-book-open"></i>
+    <div><strong>What we offer · </strong> <span style="color:#1e3d2f;">In-depth essays, seasonal almanacs, practical guides, and a growing library of plant profiles.</span></div>
+    <span class="badge" style="background:#1e3d2f; color:white;">free & open</span>
+  </div>
+
+  <!-- PHILOSOPHY / MANIFESTO -->
+  <div style="margin: 2rem 0 1rem;">
+    <h2 class="section-title">📜 A gardener’s manifesto</h2>
+    <div style="background:#fcfaf7; border-radius:24px 8px 24px 8px; padding:2rem 2.2rem; border:1px solid #eae3da;">
+      <p style="font-style:italic; font-size:1.2rem; color:#1e3d2f;">“We do not inherit the garden from our ancestors; we borrow it from our children. And we tend it with care, curiosity, and a willingness to learn from every leaf, every root, every season.”</p>
+      <p style="margin-top:0.6rem;">— from the Arboris Verdure Almanor, issue no. 1</p>
+    </div>
+  </div>
+
+  <!-- FREQUENTLY ASKED (about specific) -->
+  <div class="faq-section">
+    <h2 class="section-title">❓ About the Almanor</h2>
+    <div class="faq-item"><h4>Who is this journal for?</h4><p>For anyone who gardens — or dreams of gardening — with ecological awareness. From urban balcony growers to rural stewards, we write for the curious cultivator.</p></div>
+    <div class="faq-item"><h4>Is the content region-specific?</h4><p>We focus on temperate and mediterranean climates, but many principles apply broadly. We always encourage adaptation to local conditions.</p></div>
+    <div class="faq-item"><h4>How can I contribute or get involved?</h4><p>We welcome pitches from writers, artists, and practitioners. Reach out through our contact page — we'd love to hear from you.</p></div>
+  </div>
+
+  <!-- NEWSLETTER (same as homepage) -->
+  <div class="newsletter">
+    <div><h2>Rooted in knowledge</h2><p>Subscribe for the weekly almanac · essays, guides, and seasonal wisdom.</p></div>
+    <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+      <input type="email" placeholder="your email" aria-label="email">
+      <button>Subscribe</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© 2026 Arboris Verdure Almanor · garden intelligence</div>
+    <div><a href="#">colophon</a> · <a href="#">archive</a> · <a href="#">contact</a></div>
+  </footer>
+</div>
+<!-- end container -->
+</body>
+</html>

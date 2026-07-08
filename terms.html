@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms · Arboris Verdure Almanor</title>
+  <!-- Font & icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ----- UNIQUE DESIGN SYSTEM : ARBORIS VERDURE ALMANOR (terms) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #f7f3ed;
+      font-family: 'Inter', sans-serif;
+      color: #2b2a27;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    h1 {
+      font-size: 3.2rem;
+      color: #1e3d2f;
+    }
+    h2 {
+      font-size: 2.2rem;
+      margin: 2.4rem 0 1.2rem;
+      color: #1e3d2f;
+      border-left: 6px solid #b8a28c;
+      padding-left: 1.2rem;
+    }
+    h3 {
+      font-size: 1.5rem;
+      margin: 2rem 0 0.8rem;
+      color: #2b4d3a;
+    }
+    p {
+      margin-bottom: 1.2rem;
+      font-weight: 350;
+      color: #2f2e2a;
+    }
+    a {
+      text-decoration: none;
+      color: #1e3d2f;
+      border-bottom: 1px solid transparent;
+      transition: 0.2s;
+    }
+    a:hover {
+      border-bottom-color: #b8a28c;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.6rem 0;
+      border-bottom: 1px solid #ddd6cc;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: 'Merriweather', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1e3d2f;
+      letter-spacing: -0.02em;
+    }
+    .logo span {
+      color: #b8a28c;
+      font-style: italic;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      border-bottom: none;
+      color: #2b2a27;
+      transition: 0.15s;
+    }
+    .nav-links a:hover {
+      color: #b8a28c;
+    }
+    .nav-links a.active-link {
+      color: #b8a28c;
+      border-bottom: 2px solid #b8a28c;
+    }
+    .badge {
+      display: inline-block;
+      background: #e0d6c9;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1e3d2f;
+      letter-spacing: 0.03em;
+    }
+    .card {
+      background: #fcfaf7;
+      border-radius: 24px 8px 24px 8px;
+      padding: 1.8rem 1.8rem 2rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.02);
+      transition: 0.2s;
+      border: 1px solid #eae3da;
+    }
+    .card:hover {
+      border-color: #b8a28c;
+      box-shadow: 0 12px 28px -12px rgba(30, 61, 47, 0.12);
+    }
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .pill-category {
+      display: inline-block;
+      background: #e9e1d8;
+      border-radius: 40px;
+      padding: 0.3rem 1rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1e3d2f;
+    }
+    .section-title {
+      margin: 3.2rem 0 1.8rem;
+      font-family: 'Merriweather', serif;
+      font-size: 2rem;
+      color: #1e3d2f;
+      border-bottom: 2px solid #ddd6cc;
+      padding-bottom: 0.6rem;
+    }
+    .infographic-box {
+      background: #e6ded5;
+      border-radius: 24px 4px 24px 4px;
+      padding: 1.6rem 2rem;
+      margin: 2.2rem 0;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .infographic-box i {
+      font-size: 2.6rem;
+      color: #1e3d2f;
+    }
+    footer {
+      border-top: 1px solid #ddd6cc;
+      padding: 2.8rem 0 1.6rem;
+      margin-top: 2.4rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: #4b4841;
+    }
+    .newsletter {
+      background: #ebe3d9;
+      border-radius: 40px 8px 40px 8px;
+      padding: 2.8rem 3rem;
+      margin: 3rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .newsletter h2 {
+      border-left: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 1.8rem;
+    }
+    .newsletter p {
+      margin: 0.2rem 0 0;
+      color: #2b2a27;
+    }
+    .newsletter input {
+      padding: 0.8rem 1.2rem;
+      border: 1px solid #c2b7aa;
+      border-radius: 60px;
+      background: #fcfaf7;
+      min-width: 240px;
+      font-family: 'Inter', sans-serif;
+    }
+    .newsletter button {
+      background: #1e3d2f;
+      border: none;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: 'Inter', sans-serif;
+    }
+    .newsletter button:hover {
+      background: #2b5f45;
+    }
+    @media (max-width: 900px) {
+      .grid-2col { grid-template-columns: 1fr; }
+      .navbar { flex-direction: column; gap: 0.8rem; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 1.2rem; }
+      h1 { font-size: 2.4rem; }
+      .newsletter { flex-direction: column; align-items: stretch; gap: 1rem; }
+    }
+    .text-small { font-size: 0.9rem; color: #5f5a52; }
+    hr {
+      border: 0;
+      border-top: 1px solid #ddd6cc;
+      margin: 2.2rem 0;
+    }
+    .meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #7d756a;
+      margin-bottom: 0.6rem;
+    }
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    ul li {
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #eae3da;
+    }
+    .terms-block {
+      background: #fcfaf7;
+      border-radius: 24px 8px 24px 8px;
+      padding: 2rem 2.2rem;
+      border: 1px solid #eae3da;
+      margin: 1.5rem 0;
+    }
+    .terms-block h3 {
+      margin-top: 0.8rem;
+    }
+    .terms-block ul {
+      margin-top: 0.4rem;
+    }
+    .terms-block ul li {
+      border-bottom: none;
+      padding: 0.2rem 0;
+    }
+    .about-hero {
+      padding: 2.8rem 0 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-img {
+      background: #d9cfc0;
+      border-radius: 40px 12px 40px 12px;
+      padding: 0.5rem;
+      box-shadow: 0 18px 30px -12px rgba(30, 61, 47, 0.15);
+    }
+    .about-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 36px 8px 36px 8px;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      background: #b8a28c;
+    }
+    @media (max-width: 900px) {
+      .about-hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER (same style, active link for terms) -->
+  <header class="navbar">
+    <div class="logo">Arboris <span>Verdure</span> · Almanor</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html" class="active-link">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+    </div>
+  </header>
+
+  <!-- HERO / TERMS TITLE -->
+  <section class="about-hero">
+    <div>
+      <span class="badge">legal · updated 2026</span>
+      <h1>Terms of Privacy</h1>
+      <p>Our commitment to transparency, data stewardship, and your rights. This page explains how Arboris Verdure Almanor handles information, respects your privacy, and upholds ethical digital practices.</p>
+      <div style="margin-top:1.2rem; display:flex; gap:0.8rem; flex-wrap:wrap;">
+        <span class="pill-category">data minimalism</span>
+        <span class="pill-category">GDPR aligned</span>
+        <span class="pill-category">secure</span>
+      </div>
+    </div>
+    <div class="about-img">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Crect width='800' height='600' fill='%23b8a28c'/%3E%3Ccircle cx='400' cy='300' r='180' fill='%23d9cfc0' opacity='0.4'/%3E%3Cpath d='M150 450 L650 200 L750 500 L250 550 Z' fill='%231e3d2f' opacity='0.2'/%3E%3C/svg%3E" alt="terms and privacy garden">
+    </div>
+  </section>
+
+  <!-- TERMS BLOCK: MAIN CONTENT -->
+  <div class="terms-block">
+    <h2 style="border-left:6px solid #b8a28c; padding-left:1.2rem; margin-top:0;">Privacy & terms at a glance</h2>
+    <p>Arboris Verdure Almanor operates as a small, independent journal. We collect minimal data and never share your information with third parties. This document outlines our approach to privacy, cookies, and your rights.</p>
+    
+    <div class="grid-2col" style="margin-top:1.8rem;">
+      <div>
+        <h3><i class="fas fa-seedling" style="color:#1e3d2f; margin-right:0.4rem;"></i> Data we collect</h3>
+        <ul>
+          <li>• Email address (if you subscribe to the newsletter)</li>
+          <li>• Aggregate analytics (anonymized, no personal tracking)</li>
+          <li>• Cookies for basic site functionality (see <a href="cookies.html">cookies policy</a>)</li>
+        </ul>
+        <p class="text-small" style="margin-top:0.8rem;">We do not sell, rent, or trade your data.</p>
+      </div>
+      <div>
+        <h3><i class="fas fa-shield-alt" style="color:#1e3d2f; margin-right:0.4rem;"></i> Your rights</h3>
+        <ul>
+          <li>• Access, correct, or delete your data anytime</li>
+          <li>• Withdraw consent for emails</li>
+          <li>• Request a copy of your stored information</li>
+        </ul>
+        <p class="text-small" style="margin-top:0.8rem;">Contact us via the <a href="contact.html">contact page</a> for any data requests.</p>
+      </div>
+    </div>
+
+    <hr style="margin:1.6rem 0;">
+
+    <h3>1. Information we collect</h3>
+    <p><strong>Newsletter subscribers:</strong> We store your email address via a privacy-first mailing platform. We only send content related to gardening, almanac updates, and occasional announcements.</p>
+    <p><strong>Site usage:</strong> We use lightweight analytics (no persistent identifiers) to understand which articles are most read. No IP addresses are stored permanently.</p>
+
+    <h3>2. Cookies & tracking</h3>
+    <p>We use essential cookies only (e.g., to remember your cookie preference). We do not use advertising or third-party tracking cookies. For more details, see our <a href="cookies.html">Cookies Policy</a>.</p>
+
+    <h3>3. Third-party services</h3>
+    <p>We may embed content (e.g., videos) from external platforms. These services have their own privacy policies. We choose providers that respect user privacy, but we recommend reviewing their terms individually.</p>
+
+    <h3>4. Data security</h3>
+    <p>We implement reasonable safeguards to protect your information. However, no transmission over the internet is 100% secure — we encourage you to use strong passwords and be mindful of public networks.</p>
+
+    <h3>5. Children's privacy</h3>
+    <p>Our content is general audience; we do not knowingly collect data from children under 16. If you believe a child has provided us with personal data, please contact us to have it removed.</p>
+
+    <h3>6. Changes to this policy</h3>
+    <p>We may update these terms occasionally. The latest version will always be available on this page, with the effective date noted at the top. Continued use of the site constitutes acceptance of any changes.</p>
+
+    <div style="margin-top:2rem; background:#e9e1d8; padding:1.2rem 1.8rem; border-radius:40px 8px 40px 8px;">
+      <p><i class="fas fa-leaf" style="color:#1e3d2f; margin-right:0.6rem;"></i> <strong>Our promise:</strong> We treat your data with the same care we treat the soil — gently, respectfully, and with long-term health in mind.</p>
+    </div>
+  </div>
+
+  <!-- ADDITIONAL INFO: FAQ-like terms -->
+  <h2 class="section-title">⚖️ Frequently asked (terms)</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-bottom:1.5rem;">
+    <div class="card"><h4>Do you share my email?</h4><p>Never. Your email is used exclusively for the Arboris Verdure Almanor newsletter. We do not share, sell, or rent it.</p></div>
+    <div class="card"><h4>Can I unsubscribe?</h4><p>Yes — every email includes an unsubscribe link. You can also contact us directly to be removed.</p></div>
+    <div class="card"><h4>What about analytics?</h4><p>We use a privacy-focused analytics tool that does not use cookies or track individuals. Only aggregate data is reviewed.</p></div>
+    <div class="card"><h4>How long do you keep data?</h4><p>We retain subscriber data until you unsubscribe. Analytics data is aggregated and anonymized; no personal data is retained.</p></div>
+  </div>
+
+  <!-- NEWSLETTER (same as homepage) -->
+  <div class="newsletter">
+    <div><h2>Rooted in knowledge</h2><p>Subscribe for the weekly almanac · essays, guides, and seasonal wisdom.</p></div>
+    <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+      <input type="email" placeholder="your email" aria-label="email">
+      <button>Subscribe</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© 2026 Arboris Verdure Almanor · garden intelligence</div>
+    <div><a href="#">colophon</a> · <a href="#">archive</a> · <a href="contact.html">contact</a></div>
+  </footer>
+</div>
+<!-- end container -->
+</body>
+</html>

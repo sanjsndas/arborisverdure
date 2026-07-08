@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact · Arboris Verdure Almanor</title>
+  <!-- Font & minimal icons (feather) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ----- UNIQUE DESIGN SYSTEM : ARBORIS VERDURE ALMANOR ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #f7f3ed;
+      font-family: 'Inter', sans-serif;
+      color: #2b2a27;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    /* typography : earthy + refined */
+    h1, h2, h3, h4 {
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    h1 {
+      font-size: 3.2rem;
+      color: #1e3d2f;
+    }
+    h2 {
+      font-size: 2.2rem;
+      margin: 2.4rem 0 1.2rem;
+      color: #1e3d2f;
+      border-left: 6px solid #b8a28c;
+      padding-left: 1.2rem;
+    }
+    h3 {
+      font-size: 1.5rem;
+      margin: 2rem 0 0.8rem;
+      color: #2b4d3a;
+    }
+    p {
+      margin-bottom: 1.2rem;
+      font-weight: 350;
+      color: #2f2e2a;
+    }
+    a {
+      text-decoration: none;
+      color: #1e3d2f;
+      border-bottom: 1px solid transparent;
+      transition: 0.2s;
+    }
+    a:hover {
+      border-bottom-color: #b8a28c;
+    }
+    /* header / navigation */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.6rem 0;
+      border-bottom: 1px solid #ddd6cc;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: 'Merriweather', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1e3d2f;
+      letter-spacing: -0.02em;
+    }
+    .logo span {
+      color: #b8a28c;
+      font-style: italic;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      border-bottom: none;
+      color: #2b2a27;
+      transition: 0.15s;
+    }
+    .nav-links a:hover {
+      color: #b8a28c;
+    }
+    .nav-links li {
+      list-style: none;
+    }
+    /* hero / contact intro */
+    .contact-header {
+      padding: 3rem 0 1rem;
+    }
+    .contact-header p {
+      font-size: 1.2rem;
+      max-width: 70%;
+      color: #3e3d38;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 3rem;
+      margin: 2rem 0 3rem;
+    }
+    /* form */
+    .form-card {
+      background: #fcfaf7;
+      border-radius: 24px 8px 24px 8px;
+      padding: 2.2rem 2.5rem;
+      border: 1px solid #eae3da;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.02);
+    }
+    .form-card label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin: 1.2rem 0 0.3rem;
+      color: #1e3d2f;
+    }
+    .form-card input,
+    .form-card textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #ddd6cc;
+      border-radius: 40px;
+      background: #fcfaf7;
+      font-family: 'Inter', sans-serif;
+      transition: 0.15s;
+    }
+    .form-card textarea {
+      border-radius: 24px;
+      min-height: 140px;
+      resize: vertical;
+    }
+    .form-card input:focus,
+    .form-card textarea:focus {
+      outline: none;
+      border-color: #b8a28c;
+      box-shadow: 0 0 0 3px rgba(184, 162, 140, 0.2);
+    }
+    .form-card .btn-submit {
+      background: #1e3d2f;
+      border: none;
+      color: white;
+      padding: 0.9rem 2.6rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: 'Inter', sans-serif;
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+    .form-card .btn-submit:hover {
+      background: #2b5f45;
+    }
+    .form-row {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .form-row > div {
+      flex: 1 1 180px;
+    }
+    /* contact info */
+    .info-sidebar {
+      background: #e6ded5;
+      border-radius: 24px 4px 24px 4px;
+      padding: 2rem 2.2rem;
+      align-self: start;
+    }
+    .info-sidebar h3 {
+      margin-top: 0;
+      font-size: 1.6rem;
+      border-bottom: 2px solid #c2b7aa;
+      padding-bottom: 0.6rem;
+    }
+    .info-sidebar .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.8rem 0;
+    }
+    .info-sidebar .contact-item i {
+      font-size: 1.6rem;
+      width: 2.4rem;
+      color: #1e3d2f;
+    }
+    .info-sidebar .contact-item div {
+      font-size: 0.95rem;
+    }
+    .info-sidebar .contact-item strong {
+      display: block;
+      font-weight: 600;
+      color: #1e3d2f;
+    }
+    .social-links {
+      display: flex;
+      gap: 1.2rem;
+      margin: 1.6rem 0 0.4rem;
+    }
+    .social-links a {
+      font-size: 1.6rem;
+      color: #1e3d2f;
+      border-bottom: none;
+    }
+    .social-links a:hover {
+      color: #b8a28c;
+    }
+    .badge {
+      display: inline-block;
+      background: #e0d6c9;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1e3d2f;
+      letter-spacing: 0.03em;
+    }
+    .pill-category {
+      display: inline-block;
+      background: #e9e1d8;
+      border-radius: 40px;
+      padding: 0.3rem 1rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1e3d2f;
+    }
+    .newsletter {
+      background: #ebe3d9;
+      border-radius: 40px 8px 40px 8px;
+      padding: 2.8rem 3rem;
+      margin: 3rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .newsletter h2 {
+      border-left: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 1.8rem;
+    }
+    .newsletter p {
+      margin: 0.2rem 0 0;
+      color: #2b2a27;
+    }
+    .newsletter input {
+      padding: 0.8rem 1.2rem;
+      border: 1px solid #c2b7aa;
+      border-radius: 60px;
+      background: #fcfaf7;
+      min-width: 240px;
+      font-family: 'Inter', sans-serif;
+    }
+    .newsletter button {
+      background: #1e3d2f;
+      border: none;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: 'Inter', sans-serif;
+    }
+    .newsletter button:hover {
+      background: #2b5f45;
+    }
+    footer {
+      border-top: 1px solid #ddd6cc;
+      padding: 2.8rem 0 1.6rem;
+      margin-top: 2.4rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: #4b4841;
+    }
+    /* responsiveness */
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .navbar { flex-direction: column; gap: 0.8rem; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
+      .contact-header p { max-width: 100%; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 1.2rem; }
+      h1 { font-size: 2.4rem; }
+      .form-card { padding: 1.6rem; }
+      .newsletter { flex-direction: column; align-items: stretch; gap: 1rem; }
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #ddd6cc;
+      margin: 2.2rem 0;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="navbar">
+    <div class="logo">Arboris <span>Verdure</span> · Almanor</div>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" style="color:#b8a28c; border-bottom:2px solid #b8a28c;">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+    </div>
+  </header>
+
+  <!-- CONTACT INTRO -->
+  <section class="contact-header">
+    <span class="badge">✉️ reach out</span>
+    <h1>Let’s cultivate a conversation</h1>
+    <p>We’d love to hear from you — whether it’s a question about soil, a suggestion for the almanac, or a collaboration idea. Our roots are in community.</p>
+  </section>
+
+  <!-- CONTACT FORM + INFO SIDEBAR -->
+  <div class="contact-grid">
+    <!-- form -->
+    <div class="form-card">
+      <h3 style="margin-top:0; font-size:1.6rem; border-bottom:2px solid #eae3da; padding-bottom:0.4rem;">Send a message</h3>
+      <form id="contactForm" action="#" method="post">
+        <div class="form-row">
+          <div>
+            <label for="name">Full name</label>
+            <input type="text" id="name" placeholder="e.g. Clara Lind" required>
+          </div>
+          <div>
+            <label for="email">Email address</label>
+            <input type="email" id="email" placeholder="clara@example.com" required>
+          </div>
+        </div>
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" placeholder="What’s this about?">
+
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Share your thoughts, questions, or garden stories..." required></textarea>
+
+        <button type="submit" class="btn-submit"><i class="fas fa-paper-plane" style="margin-right:8px;"></i>Send</button>
+        <p style="margin-top:0.8rem; font-size:0.8rem; color:#5f5a52;">We aim to reply within 48 hours.</p>
+      </form>
+    </div>
+
+    <!-- info sidebar -->
+    <aside class="info-sidebar">
+      <h3>Connect with us</h3>
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <div><strong>Email</strong> hello@arborisverdure.garden</div>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-map-pin"></i>
+        <div><strong>Almanor HQ</strong> 12 Willow Lane,<br>Ecotopia, VT 05401</div>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-phone-alt"></i>
+        <div><strong>Phone</strong> +1 (802) 555-0173</div>
+      </div>
+      <div style="margin: 1.8rem 0 0.2rem;">
+        <span class="pill-category">press</span>
+        <span class="pill-category">collaborate</span>
+        <span class="pill-category">workshops</span>
+      </div>
+      <div class="social-links">
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="Bluesky"><i class="fab fa-bluesky"></i></a>
+      </div>
+      <p style="margin-top:1rem; font-size:0.9rem; color:#3e3d38;"><i class="fas fa-leaf" style="color:#1e3d2f;"></i> We reply to all inquiries personally.</p>
+    </aside>
+  </div>
+
+  <!-- FREQUENTLY ASKED (short) -->
+  <div style="margin: 2rem 0 1rem;">
+    <h2 style="border-left:6px solid #b8a28c; padding-left:1.2rem;">💬 Before you write</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.2rem;">
+      <div><strong>Media & press?</strong> <span style="color:#3e3d38;">Reach out to our editorial team at press@arborisverdure.garden</span></div>
+      <div><strong>Workshop inquiries?</strong> <span style="color:#3e3d38;">We offer bespoke garden intensives — just ask.</span></div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER (consistent with main) -->
+  <div class="newsletter">
+    <div><h2>Rooted in knowledge</h2><p>Subscribe for the weekly almanac · essays, guides, and seasonal wisdom.</p></div>
+    <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+      <input type="email" placeholder="your email" aria-label="email">
+      <button>Subscribe</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© 2026 Arboris Verdure Almanor · garden intelligence</div>
+    <div><a href="#">colophon</a> · <a href="#">archive</a> · <a href="#">contact</a></div>
+  </footer>
+</div>
+<!-- end container -->
+
+<script>
+  // simple form handler (demo)
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('Thank you for reaching out! Your message has been received (demo). We’ll get back to you soon.');
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
